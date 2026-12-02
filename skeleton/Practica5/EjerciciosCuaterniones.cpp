@@ -186,26 +186,46 @@ PxQuat EjerciciosCuaterniones::ejercicio1a()
 {
 	// TODO: matriz de rotacion de 30 grados respecto al eje "x".
 	float a = PxPi / 6.0f; // 30 grados
-	PxMat33 m(Vector3(1.0f, 0.0f, 0.0f), Vector3(0.0f, 1.0f, 0.0f), Vector3(0.0f, 0.0f, 1.0f)); // Cambia la matriz a la que hayas calculado
+	float c = PxCos(a);
+	float s = PxSin(a);
+
+	PxMat33 m(Vector3(1.0f, 0.0f, 0.0f), 
+			  Vector3(0.0f, c,		s), 
+			  Vector3(0.0f, -s,		c)); // Cambia la matriz a la que hayas calculado
 	return PxQuat(m);
 }
 
 PxQuat EjerciciosCuaterniones::ejercicio1b()
 {
+	float a = PxPi / 3.0f;
+	float c = PxCos(a);
+	float s = PxSin(a);
+
+	PxMat33 m(Vector3(c,	0.0f, -s),
+			  Vector3(0.0f, 1.0f, 0.0f),
+			  Vector3(s,	0.0f, c));
+
 	// TODO: matriz de rotacion de 60 grados respecto al eje "y".
-	return PxQuat(PxIdentity); // Cambia PxIdentity por m cuando la tengas definida (ver ejemplo arriba)
+	return PxQuat(m); // Cambia PxIdentity por m cuando la tengas definida (ver ejemplo arriba)
 }
 
 PxQuat EjerciciosCuaterniones::ejercicio1c()
 {
+	float a = PxPi;
+	float c = PxCos(a);
+	float s = PxSin(a);
+
+	PxMat33 m(Vector3(c,	s,		0.0f),
+			  Vector3(-s,	c,		0.0f),
+			  Vector3(0.0f, 0.0f, 1.0f));
 	// TODO: matriz de rotacion de 180 grados respecto al eje "z".
-	return PxQuat(PxIdentity); // Cambia PxIdentity por m cuando la tengas definida (ver ejemplo arriba)
+	return PxQuat(m); // Cambia PxIdentity por m cuando la tengas definida (ver ejemplo arriba)
 }
 
 PxQuat EjerciciosCuaterniones::ejercicio2()
 {
 	// TODO: angulos de Euler intrinsecos z-x-z equivalentes al ejercicio 1a.
-	float z1 = 0.0f, x = 0.0f, z2 = 0.0f; //Cambiar a los ángulos de rotación correspondientes
+	float z1 = 0.0f, x = PxPi/6.0f, z2 = 0.0f; //Cambiar a los ángulos de rotación correspondientes
 	// Aquí los cuaterniones se definen como pares de rotación (w, (nx,ny,nz)) como los vistos en clase.
 	// Los ejes ya son los de la convencion Z-X-Z; PxQuat exige que el eje sea unitario incluso con angulo 0,
 	// por eso no pueden ser (0,0,0).

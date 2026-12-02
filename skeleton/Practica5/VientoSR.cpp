@@ -8,4 +8,9 @@ VientoSR::VientoSR(Vector3 vel)
 void VientoSR::updateForce(SolidoRigido* solido)
 {
 	// TODO Actividad 1/2.
+
+	PxRigidDynamic* actor = solido->comprobarDinamico();
+	if (!actor) return;
+
+	actor->addForce(_vel, PxForceMode::eFORCE);
 }

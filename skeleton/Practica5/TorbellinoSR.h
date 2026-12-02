@@ -8,8 +8,8 @@ public:
 
 	void updateForce(SolidoRigido* solido) override;
 
-	inline void setCentro(Vector3 c) { _centro = c; }
-	inline void setIntensidad(float i) { _intensidad = i; }
+	void setCentro(Vector3 c) { _centro = c; }
+    void setIntensidad(float i) { _intensidad = i; }
 
 protected:
 	Vector3 _centro;

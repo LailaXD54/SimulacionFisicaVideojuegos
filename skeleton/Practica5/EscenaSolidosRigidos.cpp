@@ -1,6 +1,6 @@
 #include <ctype.h>
 #include "EscenaSolidosRigidos.h"
-
+#include <iostream>
 EscenaSolidosRigidos::EscenaSolidosRigidos()
 {
 	_activa = false;
@@ -21,6 +21,7 @@ void EscenaSolidosRigidos::init(PxPhysics* physics, PxScene* scene)
 	_physics = physics;
 	_scene = scene;
 	_sistema = new SistemaSolidoRigido(physics, scene);
+	
 }
 
 void EscenaSolidosRigidos::update(float t)
@@ -47,13 +48,15 @@ void EscenaSolidosRigidos::keyPress(unsigned char key)
 
 	case '1':
 		if (!_activa) break;
-			//_sistema->activarGravedad(true);
+			gravedad = !gravedad;
+			_sistema->activarGravedad(gravedad);
+			std::cout << "Gravedad: " << gravedad << '\n';
 		break;
 
 
 	case '2':
 		if (!_activa) break;
-		_sistema->agregar(SistemaSolidoRigido::crearCajaDinamica(_physics, _scene, PxTransform(Vector3(0.0f, 20.0f, 0.0f)), Vector3(1.0f, 1.0f, 1.0f), 1.0f, Vector4(0.9f, 0.2f, 0.2f, 1.0f), 8.0f));
+		_sistema->agregar(SistemaSolidoRigido::crearCajaDinamica(_physics, _scene, PxTransform(Vector3(0.0f, 20.0f, 0.0f)), Vector3(1.0f, 1.0f, 1.0f), 1.0f, Vector4(0.9f, 0.2f, 0.2f, 1.0f)));
 		break;
 
 	case '3':
@@ -118,6 +121,21 @@ void EscenaSolidosRigidos::keyPress(unsigned char key)
 		_bloqueadoInerciaManual = nullptr;
 		break;
 
+	case 'P': {
+		if(!_activa)break;
+		viento = !viento;
+		_sistema->activarViento(viento, Vector3(10,0,0));
+		std::cout << "Viento: " << viento<<'\n';
+		break;
+	}
+
+	case 'O': {
+		if (!_activa)break;
+		torbellino = !torbellino;
+		_sistema->activarTorbellino(torbellino, Vector3(0, -2, 0), 10000.0f);
+		std::cout << "Torbellino: " << torbellino << '\n';
+		break;
+	}
 	default:
 		break;
 	}
