@@ -32,7 +32,7 @@ public:
 	// o el solido caera con el doble de aceleracion.
 	void activarGravedad(bool activa);
 	void activarViento(bool activa, Vector3 vel = Vector3(20.0f, 0.0f, 0.0f));
-	void activarTorbellino(bool activa, Vector3 pos = Vector3(0.0f, 0.0f, 0.0f), float intensidad = 10.0f);
+	void activarTorbellino(bool activa, Vector3 pos = Vector3(0.0f, 0.0f, 0.0f), float intensidad = 10.0f, float up = 10.0f, float k1=5.0f, float k2=5.0f);
 
 	inline const std::vector<SolidoRigido*>& getSolidos() const { return _solidos; }
 

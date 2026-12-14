@@ -1,9 +1,12 @@
 #include "TorbellinoSR.h"
 
-TorbellinoSR::TorbellinoSR(Vector3 centro, float intensidad)
+TorbellinoSR::TorbellinoSR(Vector3 centro, float intensidad, float intensidadUP, float k1,float k2)
 {
 	_centro = centro;
 	_intensidad = intensidad;
+    _intensidadUp = intensidadUP;
+    _k1 = k1;
+    _k2 = k2;
 }
 
 void TorbellinoSR::updateForce(SolidoRigido* solido)
@@ -11,12 +14,10 @@ void TorbellinoSR::updateForce(SolidoRigido* solido)
     PxRigidDynamic* actor = solido->comprobarDinamico();
     if (!actor) return;
 
-    Vector3 eje(0.0f, 1.0f, 0.0f);
-    Vector3 r = solido->getPosicion() - _centro;
-    Vector3 rPerp = r - eje * r.dot(eje);
-    float dist = rPerp.normalize();
-    if (dist < 1e-4f) return;
+    Vector3 vel = Vector3{ -(solido->getPosicion().z - _centro.z), _intensidadUp - (solido->getPosicion().y - _centro.y),solido->getPosicion().x - _centro.x } * _intensidad;
 
-    Vector3 F = _centro.cross(rPerp) * (_intensidad / (dist + 1.0f));
-    actor->addForce(F, PxForceMode::eFORCE);
+    Vector3 diff = vel - actor->getLinearVelocity();
+    
+    Vector3 F = diff * _k1 + diff * diff.magnitude() * _k2;
+    actor->addForce(F);
 }

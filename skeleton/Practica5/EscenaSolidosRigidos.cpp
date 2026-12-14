@@ -132,7 +132,7 @@ void EscenaSolidosRigidos::keyPress(unsigned char key)
 	case 'O': {
 		if (!_activa)break;
 		torbellino = !torbellino;
-		_sistema->activarTorbellino(torbellino, Vector3(0, -2, 0), 10000.0f);
+		_sistema->activarTorbellino(torbellino, Vector3(0, 1, 0), 5.0f,20.0f,10.0f);
 		std::cout << "Torbellino: " << torbellino << '\n';
 		break;
 	}
