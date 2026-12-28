@@ -22,10 +22,6 @@
 // Para las escenas del curso, se incluyen los headers de las prácticas y la escena vacía
 #include "SceneManager.h"
 #include "EmptyScene.h"
-#include "P0S_Scene.h"
-#include "P1S_Scene.h"
-#include "P2S_Scene.h"
-#include "MuelleScene.h"
 
 #include <foundation/PxSimpleTypes.h>
 #include <PxPhysicsVersion.h> // <- Macros for PhysX version checking
@@ -58,6 +54,10 @@ ContactReportCallback gContactReportCallback;
 
 EscenaSolidosRigidos gEscenaP5;
 EjerciciosCuaterniones gEjerciciosP5;
+
+
+enum class Nivel { Intro, Select, LVL1, LVL2, LVL3, LVL4, LVL5, LVL6};
+Nivel gNivel = Nivel::Intro;
 
 // Global variables for physics timing. We use a fixed timestep for physics simulation, and accumulate time to determine when to step the physics simulation.
 double gPhysicsTimeAccumulator = 0.0;
@@ -112,14 +112,12 @@ void initPhysics(bool interactive)
 	gEjerciciosP5.init(gPhysics, gScene);
 
 	// Registrar las prácticas/escenas del curso
-	SceneManager::instance().registerScene<EmptyScene>("EscenaVacia");
-	//SceneManager::instance().registerScene<P0S_Scene>("P0S_Scene");
-	//SceneManager::instance().registerScene<P1S_Scene>("P1S_Scene");
-	//SceneManager::instance().registerScene<P2S_Scene>("P2S_Scene");
-	//SceneManager::instance().registerScene<MuelleScene>("MuelleScene");
-	//
+	//SceneManager::instance().registerScene<EmptyScene>("EscenaVacia");
+
+	 
+	
 	// Cargar la escena inicial
-	SceneManager::instance().changeScene("EscenaVacia");
+	SceneManager::instance().changeScene("LVL_intro");
 	
 }
 

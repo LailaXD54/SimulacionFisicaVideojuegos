@@ -67,6 +67,9 @@
     <ClCompile Include="Practica5\EjerciciosCuaterniones.cpp">
       <Filter>Practica5</Filter>
     </ClCompile>
+    <ClCompile Include="Pantalla.cpp">
+      <Filter>Niveles</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core.hpp" />
@@ -149,6 +152,9 @@
     <ClInclude Include="Practica5\EjerciciosCuaterniones.h">
       <Filter>Practica5</Filter>
     </ClInclude>
+    <ClInclude Include="Pantalla.h">
+      <Filter>Niveles</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">
@@ -162,6 +168,9 @@
     </Filter>
     <Filter Include="Practica5">
       <UniqueIdentifier>{36b5b521-d395-492c-bb22-3c0dbbba3367}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Niveles">
+      <UniqueIdentifier>{dd2a0c30-ac71-42f8-aaf0-99ca583abfed}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
