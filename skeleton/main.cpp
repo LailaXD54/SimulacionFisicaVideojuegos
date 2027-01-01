@@ -20,8 +20,12 @@
 
 #include <iostream>
 // Para las escenas del curso, se incluyen los headers de las prácticas y la escena vacía
-#include "SceneManager.h"
-#include "EmptyScene.h"
+//#include "SceneManager.h"
+//#include "EmptyScene.h"
+#include <memory>
+#include "juego_plataformas/Menu.h"
+#include "juego_plataformas/Juego.h"
+
 
 #include <foundation/PxSimpleTypes.h>
 #include <PxPhysicsVersion.h> // <- Macros for PhysX version checking
@@ -55,14 +59,27 @@ ContactReportCallback gContactReportCallback;
 EscenaSolidosRigidos gEscenaP5;
 EjerciciosCuaterniones gEjerciciosP5;
 
-
-enum class Nivel { Intro, Select, LVL1, LVL2, LVL3, LVL4, LVL5, LVL6};
-Nivel gNivel = Nivel::Intro;
+std::unique_ptr<Pantalla> gPantalla;
+int gDesbloqueados = 1;
+int gNivelActual = 0;
 
 // Global variables for physics timing. We use a fixed timestep for physics simulation, and accumulate time to determine when to step the physics simulation.
 double gPhysicsTimeAccumulator = 0.0;
 const double gFixedTimestep = 1.0 / 60.0;
 
+
+void cambiarPantalla(int destino)
+{
+	if (destino == GANADO) {
+		if (gNivelActual == gDesbloqueados && gDesbloqueados < 6) gDesbloqueados++;
+		destino = MENU;
+	}
+	gPantalla->cleanup();
+	gNivelActual = destino;
+	if (destino == MENU) gPantalla = std::make_unique<MenuNiveles>(gDesbloqueados);
+	else gPantalla = std::make_unique<Juego>(destino);
+	gPantalla->init(gPhysics, gScene);
+}
 
 void initPhysics(bool interactive)
 {
@@ -117,8 +134,8 @@ void initPhysics(bool interactive)
 	 
 	
 	// Cargar la escena inicial
-	SceneManager::instance().changeScene("LVL_intro");
-	
+	gPantalla = std::make_unique<Intro>();
+	gPantalla->init(gPhysics, gScene);
 }
 
 
@@ -146,7 +163,8 @@ void stepPhysics(bool interactive, double t)
 		gScene->fetchResults(true);
 
 		gPhysicsTimeAccumulator -= gFixedTimestep;
-		SceneManager::instance().update(gFixedTimestep);
+		gPantalla->update(static_cast<float>(gFixedTimestep));
+		if (gPantalla->destino() != NADA) cambiarPantalla(gPantalla->destino());
 	}
 }
 
@@ -158,7 +176,7 @@ void cleanupPhysics(bool interactive)
 	 
 	gEscenaP5.cleanup();
 	gEjerciciosP5.cleanup();
-	
+	if (gPantalla) { gPantalla->cleanup(); gPantalla.reset(); }
 
 	// Clean scene and dispatcher first to avoid memory leaks
 	if (gScene) {
@@ -207,7 +225,7 @@ void keyPress(unsigned char key, const PxTransform& camera)
 	gEjerciciosP5.keyPress(key);
 
 	PX_UNUSED(camera);
-	SceneManager::instance().keyPress(key, camera);
+	gPantalla->keyPress(key);
 
 }
 
