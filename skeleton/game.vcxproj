@@ -238,6 +238,7 @@
       </PrecompiledHeaderFile>
       <ProgramDataBaseFileName>$(TargetDir)\$(TargetName).pdb</ProgramDataBaseFileName>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <LanguageStandard>Default</LanguageStandard>
     </ClCompile>
     <Link>
       <AdditionalOptions>/INCREMENTAL:NO /LIBPATH:../../../Lib/vc14win64 PhysX3Common_x64.lib PhysX3_x64.lib PhysX3Cooking_x64.lib PhysX3CharacterKinematic_x64.lib PhysX3Extensions.lib PxTask_x64.lib PxFoundation_x64.lib PsFastXml_x64.lib PxPvdSDK_x64.lib /LIBPATH:../../lib/vc14win64 Utils.lib</AdditionalOptions>
@@ -264,12 +265,23 @@
     <ClCompile Include="BuoyancyForce.cpp" />
     <ClCompile Include="callbacks.cpp" />
     <ClCompile Include="ExplosionForce.cpp" />
+    <ClCompile Include="juego_plataformas\Bandera.cpp" />
+    <ClCompile Include="juego_plataformas\Figura.cpp" />
+    <ClCompile Include="juego_plataformas\Juego.cpp" />
+    <ClCompile Include="juego_plataformas\Jugador.cpp" />
+    <ClCompile Include="juego_plataformas\Menu.cpp" />
+    <ClCompile Include="juego_plataformas\Muelle.cpp" />
+    <ClCompile Include="juego_plataformas\Niveles.cpp" />
+    <ClCompile Include="juego_plataformas\Objeto.cpp" />
+    <ClCompile Include="juego_plataformas\Pantalla.cpp" />
+    <ClCompile Include="juego_plataformas\Pinchos.cpp" />
+    <ClCompile Include="juego_plataformas\Plataforma.cpp" />
+    <ClCompile Include="juego_plataformas\VectorVelocidad.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="MuelleScene.cpp" />
     <ClCompile Include="P0S_Scene.cpp" />
     <ClCompile Include="P1S_Scene.cpp" />
     <ClCompile Include="P2S_Scene.cpp" />
-    <ClCompile Include="Pantalla.cpp" />
     <ClCompile Include="Particle.cpp" />
     <ClCompile Include="ParticleGenerator.cpp" />
     <ClCompile Include="ParticleSystem.cpp" />
@@ -299,11 +311,22 @@
     <ClInclude Include="ExplosionForce.h" />
     <ClInclude Include="ForceGenerator.h" />
     <ClInclude Include="GravityForce.h" />
+    <ClInclude Include="juego_plataformas\Bandera.h" />
+    <ClInclude Include="juego_plataformas\Figura.h" />
+    <ClInclude Include="juego_plataformas\Juego.h" />
+    <ClInclude Include="juego_plataformas\Jugador.h" />
+    <ClInclude Include="juego_plataformas\Menu.h" />
+    <ClInclude Include="juego_plataformas\Muelle.h" />
+    <ClInclude Include="juego_plataformas\Niveles.h" />
+    <ClInclude Include="juego_plataformas\Objeto.h" />
+    <ClInclude Include="juego_plataformas\Pantalla.h" />
+    <ClInclude Include="juego_plataformas\Pinchos.h" />
+    <ClInclude Include="juego_plataformas\Plataforma.h" />
+    <ClInclude Include="juego_plataformas\VectorVelocidad.h" />
     <ClInclude Include="MuelleScene.h" />
     <ClInclude Include="P0S_Scene.h" />
     <ClInclude Include="P1S_Scene.h" />
     <ClInclude Include="P2S_Scene.h" />
-    <ClInclude Include="Pantalla.h" />
     <ClInclude Include="Particle.h" />
     <ClInclude Include="ParticleGenerator.h" />
     <ClInclude Include="ParticleSystem.h" />

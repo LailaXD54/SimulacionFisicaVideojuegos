@@ -14,6 +14,7 @@ public:
     virtual void tocar(Jugador& j) = 0;
     virtual void reiniciar() {}
     virtual void tecla(unsigned char, Jugador&) {}
+    virtual bool completado() const { return false;}
     void colocar(const Vista& v) { for (auto& f : _figuras) f->colocar(v); }
     void setPosicion(physx::PxVec3 p) { _pos = p; construir(); }
     void setTamano(physx::PxVec3 m) { _mit = m; construir(); }

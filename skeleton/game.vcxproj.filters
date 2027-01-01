@@ -67,8 +67,41 @@
     <ClCompile Include="Practica5\EjerciciosCuaterniones.cpp">
       <Filter>Practica5</Filter>
     </ClCompile>
-    <ClCompile Include="Pantalla.cpp">
-      <Filter>Niveles</Filter>
+    <ClCompile Include="juego_plataformas\Bandera.cpp">
+      <Filter>juego_plataformas</Filter>
+    </ClCompile>
+    <ClCompile Include="juego_plataformas\Figura.cpp">
+      <Filter>juego_plataformas</Filter>
+    </ClCompile>
+    <ClCompile Include="juego_plataformas\Juego.cpp">
+      <Filter>juego_plataformas</Filter>
+    </ClCompile>
+    <ClCompile Include="juego_plataformas\Jugador.cpp">
+      <Filter>juego_plataformas</Filter>
+    </ClCompile>
+    <ClCompile Include="juego_plataformas\Menu.cpp">
+      <Filter>juego_plataformas</Filter>
+    </ClCompile>
+    <ClCompile Include="juego_plataformas\Muelle.cpp">
+      <Filter>juego_plataformas</Filter>
+    </ClCompile>
+    <ClCompile Include="juego_plataformas\Objeto.cpp">
+      <Filter>juego_plataformas</Filter>
+    </ClCompile>
+    <ClCompile Include="juego_plataformas\Pantalla.cpp">
+      <Filter>juego_plataformas</Filter>
+    </ClCompile>
+    <ClCompile Include="juego_plataformas\Pinchos.cpp">
+      <Filter>juego_plataformas</Filter>
+    </ClCompile>
+    <ClCompile Include="juego_plataformas\Plataforma.cpp">
+      <Filter>juego_plataformas</Filter>
+    </ClCompile>
+    <ClCompile Include="juego_plataformas\VectorVelocidad.cpp">
+      <Filter>juego_plataformas</Filter>
+    </ClCompile>
+    <ClCompile Include="juego_plataformas\Niveles.cpp">
+      <Filter>juego_plataformas</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -152,8 +185,41 @@
     <ClInclude Include="Practica5\EjerciciosCuaterniones.h">
       <Filter>Practica5</Filter>
     </ClInclude>
-    <ClInclude Include="Pantalla.h">
-      <Filter>Niveles</Filter>
+    <ClInclude Include="juego_plataformas\Bandera.h">
+      <Filter>juego_plataformas</Filter>
+    </ClInclude>
+    <ClInclude Include="juego_plataformas\Figura.h">
+      <Filter>juego_plataformas</Filter>
+    </ClInclude>
+    <ClInclude Include="juego_plataformas\Juego.h">
+      <Filter>juego_plataformas</Filter>
+    </ClInclude>
+    <ClInclude Include="juego_plataformas\Jugador.h">
+      <Filter>juego_plataformas</Filter>
+    </ClInclude>
+    <ClInclude Include="juego_plataformas\Menu.h">
+      <Filter>juego_plataformas</Filter>
+    </ClInclude>
+    <ClInclude Include="juego_plataformas\Muelle.h">
+      <Filter>juego_plataformas</Filter>
+    </ClInclude>
+    <ClInclude Include="juego_plataformas\Objeto.h">
+      <Filter>juego_plataformas</Filter>
+    </ClInclude>
+    <ClInclude Include="juego_plataformas\Pantalla.h">
+      <Filter>juego_plataformas</Filter>
+    </ClInclude>
+    <ClInclude Include="juego_plataformas\Pinchos.h">
+      <Filter>juego_plataformas</Filter>
+    </ClInclude>
+    <ClInclude Include="juego_plataformas\Plataforma.h">
+      <Filter>juego_plataformas</Filter>
+    </ClInclude>
+    <ClInclude Include="juego_plataformas\VectorVelocidad.h">
+      <Filter>juego_plataformas</Filter>
+    </ClInclude>
+    <ClInclude Include="juego_plataformas\Niveles.h">
+      <Filter>juego_plataformas</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -169,8 +235,8 @@
     <Filter Include="Practica5">
       <UniqueIdentifier>{36b5b521-d395-492c-bb22-3c0dbbba3367}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Niveles">
-      <UniqueIdentifier>{dd2a0c30-ac71-42f8-aaf0-99ca583abfed}</UniqueIdentifier>
+    <Filter Include="juego_plataformas">
+      <UniqueIdentifier>{10bfb7c4-c21a-4c3e-a925-120391c31122}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
