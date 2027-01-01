@@ -323,6 +323,7 @@
     <ClInclude Include="juego_plataformas\Pinchos.h" />
     <ClInclude Include="juego_plataformas\Plataforma.h" />
     <ClInclude Include="juego_plataformas\VectorVelocidad.h" />
+    <ClInclude Include="juego_plataformas\Vista2D.h" />
     <ClInclude Include="MuelleScene.h" />
     <ClInclude Include="P0S_Scene.h" />
     <ClInclude Include="P1S_Scene.h" />

@@ -31,6 +31,18 @@ void Jugador::mover(float t, bool cenital) {
     if (cenital && pulsada(VK_UP)) z -= rapidez;
     if (cenital && pulsada(VK_DOWN)) z += rapidez;
 
+    if (!cubo) { // esfera: hielo
+        const float ACELERAR = 5.0f, DESLIZAR = 1.2f;
+        _ux += (x - _ux) * PxMin((x != 0 ? ACELERAR : DESLIZAR) * t, 1.0f);
+        _uz += (z - _uz) * PxMin((z != 0 ? ACELERAR : DESLIZAR) * t, 1.0f);
+        x = _ux;
+        z = _uz;
+    }
+    else { // cubo: responde al instante
+        _ux = x;
+        _uz = z;
+    }
+
     baseAnterior = pos.y - R;
     vy -= 28.0f * t;
     pos += Vector3D(x + _vx, vy, z + _vz) * t;

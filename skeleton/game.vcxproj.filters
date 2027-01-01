@@ -221,6 +221,9 @@
     <ClInclude Include="juego_plataformas\Niveles.h">
       <Filter>juego_plataformas</Filter>
     </ClInclude>
+    <ClInclude Include="juego_plataformas\Vista2D.h">
+      <Filter>juego_plataformas</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Render">

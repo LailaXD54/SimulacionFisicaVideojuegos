@@ -29,6 +29,7 @@
 
 #include "Render.h"
 #include <assert.h>
+#include "../juego_plataformas/Vista2D.h"
 
 using namespace physx;
 
@@ -293,7 +294,17 @@ void startRender(const PxVec3& cameraEye, const PxVec3& cameraDir, PxReal clipNe
 	// Setup camera
 	glMatrixMode(GL_PROJECTION);
 	glLoadIdentity();
-	gluPerspective(60.0, GLdouble(glutGet(GLUT_WINDOW_WIDTH)) / GLdouble(glutGet(GLUT_WINDOW_HEIGHT)), GLdouble(clipNear), GLdouble(clipFar));
+
+	glEnable(GL_NORMALIZE); // arregla los colores quemados
+
+	double aspecto = double(glutGet(GLUT_WINDOW_WIDTH)) / double(glutGet(GLUT_WINDOW_HEIGHT));
+	if (vista2D()) {
+		double h = 11.55;
+		glOrtho(-h * aspecto, h * aspecto, -h, h, clipNear, clipFar);
+	}
+	else gluPerspective(60.0, aspecto, clipNear, clipFar);
+
+	//gluPerspective(60.0, GLdouble(glutGet(GLUT_WINDOW_WIDTH)) / GLdouble(glutGet(GLUT_WINDOW_HEIGHT)), GLdouble(clipNear), GLdouble(clipFar));
 
 	glMatrixMode(GL_MODELVIEW);
 	glLoadIdentity();

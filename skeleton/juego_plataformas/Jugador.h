@@ -22,5 +22,6 @@ private:
     void construir();
     Vector3D _inicio;
     float _vx = 0, _vz = 0; // impulso de los vectores
+    float _ux = 0, _uz = 0; // velocidad con inercia de la esfera
     std::unique_ptr<Figura> _figura;
 };
